@@ -1,0 +1,37 @@
+
+start: declaration* value
+
+declaration: "var" NAME "=" value ";"
+
+?value: binary
+      | array
+      | dictionary
+      | computation
+
+binary: BINARY
+
+array: "(" [value ("," value)*] ")"
+
+dictionary: "@{" pair* "}"
+
+pair: NAME "=" value ";"
+
+computation: "#[" expr "]"
+
+?expr: expr "+" atom -> add
+     | expr "-" atom -> subtract
+     | atom
+
+?atom: binary
+     | DECIMAL -> decimal
+     | NAME -> reference
+     | "pow" "(" expr "," expr ")" -> power
+     | "mod" "(" expr "," expr ")" -> modulo
+     | "(" expr ")"
+
+BINARY: /0[bB][01]+/
+DECIMAL: /[0-9]+/
+NAME: /[A-Z]+/
+
+%import common.WS
+%ignore WS
