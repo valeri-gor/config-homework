@@ -29,6 +29,8 @@ def calculate(operation, values):
 
     try:
         result = operation(left, right)
+    except ZeroDivisionError as error:
+        raise ConfigError("modulo by zero") from error
     except ArithmeticError as error:
         raise ConfigError(str(error)) from error
 
